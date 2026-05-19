@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaano India — Travel Deeper, Know Better</title>
+<meta name="description" content="Jaano India — Explore Ladakh, Kashmir & India with deep travel knowledge, routes, culture, food, history, live road updates, and custom itineraries.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+  body { background:#f8f5f0; color:#222; line-height:1.6; }
+  a { text-decoration:none; color:inherit; }
+
+  /* NAVBAR */
+  header { background:#1a3a5c; color:#fff; padding:15px 30px; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+  nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+  .logo { font-size:24px; font-weight:bold; color:#f4b942; }
+  .logo span { color:#fff; }
+  .nav-links { display:flex; gap:20px; flex-wrap:wrap; }
+  .nav-links a { color:#fff; font-weight:500; transition:0.3s; }
+  .nav-links a:hover { color:#f4b942; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(rgba(26,58,92,0.7), rgba(26,58,92,0.7)),
+                url('[images.unsplash.com](https://images.unsplash.com/photo-1589552416260-99d3b4d52ad2?w=1600)') center/cover;
+    color:#fff; text-align:center; padding:100px 20px;
+  }
+  .hero h1 { font-size:48px; margin-bottom:15px; }
+  .hero p { font-size:20px; margin-bottom:25px; }
+  .hero .tagline { color:#f4b942; font-style:italic; }
+  .search-bar { background:#fff; border-radius:50px; padding:8px; display:inline-flex; max-width:500px; width:100%; }
+  .search-bar input { flex:1; border:none; padding:10px 15px; font-size:16px; outline:none; border-radius:50px; }
+  .search-bar button { background:#f4b942; color:#1a3a5c; border:none; padding:10px 25px; border-radius:50px; cursor:pointer; font-weight:bold; }
+
+  /* SECTIONS */
+  section { padding:60px 30px; max-width:1200px; margin:auto; }
+  h2.section-title { text-align:center; color:#1a3a5c; font-size:32px; margin-bottom:10px; }
+  .subtitle { text-align:center; color:#666; margin-bottom:40px; }
+
+  /* DESTINATION CARDS */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px; }
+  .card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08); transition:0.3s; cursor:pointer; }
+  .card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+  .card img { width:100%; height:180px; object-fit:cover; }
+  .card-body { padding:18px; }
+  .card-body h3 { color:#1a3a5c; margin-bottom:8px; }
+  .card-body p { color:#555; font-size:14px; }
+  .tag { display:inline-block; background:#f4b942; color:#1a3a5c; font-size:12px; padding:3px 10px; border-radius:20px; margin-top:8px; font-weight:bold; }
+
+  /* DESTINATION DETAIL */
+  .detail-box { background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.08); margin-top:20px; }
+  .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0; }
+  .info-item { background:#f8f5f0; padding:12px; border-radius:8px; border-left:4px solid #f4b942; }
+  .info-item strong { color:#1a3a5c; display:block; font-size:13px; }
+
+  /* ROUTE PLANNER */
+  .route-stops { display:flex; flex-direction:column; gap:15px; margin-top:20px; }
+  .stop { background:#fff; border-left:5px solid #1a3a5c; padding:18px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+  .stop h4 { color:#1a3a5c; margin-bottom:5px; }
+  .stop .meta { font-size:13px; color:#888; margin-bottom:8px; }
+
+  /* ROAD UPDATES */
+  .road-update { background:#fff; padding:15px 20px; border-radius:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+  .status { padding:5px 14px; border-radius:20px; font-size:13px; font-weight:bold; color:#fff; }
+  .open { background:#2e8b57; }
+  .caution { background:#e6a700; }
+  .closed { background:#c0392b; }
+  .snow { background:#3498db; }
+
+  /* FORM */
+  form { background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.08); display:grid; gap:15px; }
+  form input, form select, form textarea { padding:12px; border:1px solid #ddd; border-radius:8px; font-size:15px; }
+  form button { background:#1a3a5c; color:#fff; padding:14px; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; transition:0.3s; }
+  form button:hover { background:#f4b942; color:#1a3a5c; }
+
+  /* FOOTER */
+  footer { background:#1a3a5c; color:#fff; text-align:center; padding:30px 20px; margin-top:40px; }
+  footer a { color:#f4b942; }
+
+  @media(max-width:600px){
+    .hero h1{font-size:32px;} .hero p{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <div class="logo">Jaano <span>India</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#routes">Routes</a>
+      <a href="#road-updates">Road Updates</a>
+      <a href="#itinerary">Plan Trip</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>Jaano India</h1>
+  <p class="tagline">Travel Deeper · Know Better</p>
+  <p>Explore routes, culture, history, food, and stories from Ladakh to every corner of India.</p>
+  <br>
+  <div class="search-bar">
+    <input type="text" placeholder="Search a place… Leh, Kargil, Pangong">
+    <button>Search</button>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <h2 class="section-title">Popular Destinations</h2>
+  <p class="subtitle">Click any destination to learn its story</p>
+  <div class="cards">
+    <div class="card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600)" alt="Leh">
+      <div class="card-body">
+        <h3>Leh</h3>
+        <p>Capital of Ladakh — monasteries, markets, and mountain culture.</p>
+        <span class="tag">Ladakh</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1566837497312-7be4a47e15a9?w=600)" alt="Srinagar">
+      <div class="card-body">
+        <h3>Srinagar</h3>
+        <p>Dal Lake, houseboats, Mughal gardens and Kashmiri Wazwan.</p>
+        <span class="tag">Kashmir</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1591649182274-9a3bb7a76f9b?w=600)" alt="Kargil">
+      <div class="card-body">
+        <h3>Kargil</h3>
+        <p>War history, Suru Valley, and gateway to Zanskar.</p>
+        <span class="tag">Ladakh</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1583425423320-eb8836325c87?w=600)" alt="Pangong">
+      <div class="card-body">
+        <h3>Pangong Lake</h3>
+        <p>The colour-changing high altitude lake at 4,350m.</p>
+        <span class="tag">Ladakh</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1605649461784-edc01e6a98e6?w=600)" alt="Nubra">
+      <div class="card-body">
+        <h3>Nubra Valley</h3>
+        <p>Sand dunes, double-humped camels and Diskit Monastery.</p>
+        <span class="tag">Ladakh</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1626198226928-1ce0e2f4f3b8?w=600)" alt="Zanskar">
+      <div class="card-body">
+        <h3>Zanskar</h3>
+        <p>Remote valley with Chadar trek and ancient monasteries.</p>
+        <span class="tag">Ladakh</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEH EXAMPLE DETAIL -->
+  <div class="detail-box" style="margin-top:50px;">
+    <h2 style="color:#1a3a5c;">Leh — City Guide</h2>
+    <p style="margin-top:10px;">Leh is the historic capital of Ladakh, sitting at an altitude of 3,500 metres. Once a major stop on the ancient Silk Route, it blends Tibetan-Buddhist culture, vibrant markets, and breathtaking landscapes.</p>
+    <div class="info-grid">
+      <div class="info-item"><strong>Altitude</strong>3,500 m</div>
+      <div class="info-item"><strong>Best Time</strong>May – September</div>
+      <div class="info-item"><strong>Language</strong>Ladakhi, Hindi, English</div>
+      <div class="info-item"><strong>Religion</strong>Buddhism (majority)</div>
+      <div class="info-item"><strong>Famous For</strong>Monasteries, markets, passes</div>
+      <div class="info-item"><strong>Food</strong>Thukpa, Momos, Skyu, Butter Tea</div>
+    </div>
+    <h3 style="color:#1a3a5c; margin-top:15px;">Top Attractions</h3>
+    <ul style="margin-left:20px; margin-top:8px;">
+      <li>Leh Palace</li>
+      <li>Shanti Stupa</li>
+      <li>Thiksey Monastery</li>
+      <li>Hemis Monastery</li>
+      <li>Leh Main Bazaar</li>
+      <li>Magnetic Hill</li>
+      <li>Sangam Point (Indus + Zanskar)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ROUTES -->
+<section id="routes" style="background:#eef2f7; max-width:100%; padding:60px 30px;">
+  <div style="max-width:1200px; margin:auto;">
+    <h2 class="section-title">Route Planner</h2>
+    <p class="subtitle">Example: Srinagar → Kargil</p>
+
+    <div class="route-stops">
+      <div class="stop">
+        <h4>1. Srinagar</h4>
+        <div class="meta">Start point · Altitude 1,585 m</div>
+        <p>Famous for Dal Lake, Mughal Gardens, houseboats, Kashmiri cuisine and handicrafts.</p>
+      </div>
+      <div class="stop">
+        <h4>2. Sonamarg — "Meadow of Gold"</h4>
+        <div class="meta">87 km from Srinagar · 2.5 hrs · Altitude 2,800 m</div>
+        <p>Lush meadows surrounded by glaciers. Famous for Thajiwas Glacier, pony rides, and trout fishing.</p>
+      </div>
+      <div class="stop">
+        <h4>3. Zojila Pass / Zero Point</h4>
+        <div class="meta">25 km from Sonamarg · Altitude 3,528 m</div>
+        <p>Gateway to Ladakh. Famous for snow activities, ATV rides, and dramatic mountain views. Closed in winter.</p>
+      </div>
+      <div class="stop">
+        <h4>4. Drass — "Gateway to Ladakh"</h4>
+        <div class="meta">60 km from Zojila · Altitude 3,280 m</div>
+        <p>Second coldest inhabited place on Earth. Famous for Kargil War Memorial and Tololing peak views.</p>
+      </div>
+      <div class="stop">
+        <h4>5. Kargil</h4>
+        <div class="meta">60 km from Drass · Altitude 2,676 m</div>
+        <p>Historic trading town on the old Silk Route. Famous for Suru Valley, Mulbekh Monastery, and access to Zanskar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROAD UPDATES -->
+<section id="road-updates">
+  <h2 class="section-title">Latest Road Updates</h2>
+  <p class="subtitle">Live status of mountain passes and highways · Updated regularly</p>
+
+  <div class="road-update">
+    <div><strong>Srinagar → Leh (NH1)</strong><br><small>Updated: Today, 09:30 AM</small></div>
+    <span class="status open">Open</span>
+  </div>
+  <div class="road-update">
+    <div><strong>Manali → Leh Highway</strong><br><small>Updated: Today, 08:15 AM</small></div>
+    <span class="status caution">Drive Carefully</span>
+  </div>
+  <div class="road-update">
+    <div><strong>Zojila Pass</strong><br><small>Updated: Today, 10:00 AM</small></div>
+    <span class="status open">Open</span>
+  </div>
+  <div class="road-update">
+    <div><strong>Khardung La (to Nubra)</strong><br><small>Updated: Today, 07:45 AM</small></div>
+    <span class="status snow">Snow Warning</span>
+  </div>
+  <div class="road-update">
+    <div><strong>Chang La (to Pangong)</strong><br><small>Updated: Today, 09:00 AM</small></div>
+    <span class="status open">Open</span>
+  </div>
+  <div class="road-update">
+    <div><strong>Shinku La (Zanskar Route)</strong><br><small>Updated: Yesterday</small></div>
+    <span class="status closed">Closed</span>
+  </div>
+  <div class="road-update">
+    <div><strong>Umling La</strong><br><small>Updated: Today, 08:30 AM</small></div>
+    <span class="status caution">Permit Required</span>
+  </div>
+
+  <p style="text-align:center; margin-top:20px; color:#666; font-size:14px;">
+    Updates sourced from local drivers, BRO advisories and verified travellers. Always confirm with local authorities before departure.
+  </p>
+</section>
+
+<!-- ITINERARY PLANNER -->
+<section id="itinerary" style="background:#eef2f7; max-width:100%; padding:60px 30px;">
+  <div style="max-width:800px; margin:auto;">
+    <h2 class="section-title">Plan Your Custom Trip</h2>
+    <p class="subtitle">Tell us your style — we’ll craft your perfect Ladakh experience</p>
+
+    <form onsubmit="event.preventDefault(); alert('Thank you! Our team will contact you within 24 hours.');">
+      <input type="text" placeholder="Your Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="WhatsApp Number" required>
+      <select required>
+        <option value="">Starting Point</option>
+        <option>Srinagar</option><option>Leh</option><option>Manali</option><option>Delhi</option>
+      </select>
+      <select required>
+        <option value="">Destination Focus</option>
+        <option>Leh + Pangong + Nubra</option>
+        <option>Srinagar to Leh Road Trip</option>
+        <option>Zanskar Valley</option>
+        <option>Complete Ladakh Circuit</option>
+      </select>
+      <select required>
+        <option value="">Number of Days</option>
+        <option>4–5 Days</option><option>6–8 Days</option><option>9–12 Days</option><option>Custom</option>
+      </select>
+      <select>
+        <option value="">Travel Style</option>
+        <option>Solo Explorer</option><option>Couple</option><option>Family</option><option>Group</option><option>Bike Trip</option>
+      </select>
+      <textarea rows="4" placeholder="Tell us your interests — culture, adventure, photography, food, monasteries…"></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="text-align:center;">
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="subtitle">We’re based in Leh — ready to help you explore Ladakh</p>
+  <p>📍 DSIDC complex, Barakhamba road, India</p>
+  <p>📞 +91-8445552755</p>
+  <p>✉️ Jaano.india.1@gmail.com</p>
+  <p>💬 WhatsApp: +91-6396552755</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Jaano India</strong> — Travel Deeper · Know Better</p>
+  <p style="margin-top:8px; font-size:14px;">© 2026 Jaano India. All rights reserved.</p>
+  <p style="margin-top:8px; font-size:13px;">Made with ❤️ in Ladakh · <a href="#home">Back to top</a></p>
+</footer>
+
+</body>
+</html>
